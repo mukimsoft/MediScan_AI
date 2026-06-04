@@ -1,24 +1,24 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
+    <SafeAreaProvider>
       <StatusBar style="auto" />
-    </ThemeProvider>
+      <Stack screenOptions={{ headerShown: false }}>
+        {/* Splash Screen */}
+        <Stack.Screen name="index" />
+        
+        {/* Auth Folder - nested layout handles all auth routes */}
+        <Stack.Screen name="auth" />
+        
+        {/* Patient Folder - nested layout handles all patient routes */}
+        <Stack.Screen name="patient" />
+        
+        {/* Doctor Folder - nested layout handles all doctor routes */}
+        <Stack.Screen name="doctor" />
+      </Stack>
+    </SafeAreaProvider>
   );
 }
